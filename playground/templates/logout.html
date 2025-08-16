@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logged Out</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a2e; /* Darker background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+            color: #e0e0e0; /* Light text color */
+        }
+        .logout-container {
+            background-color: #2a2a4a; /* Slightly lighter dark background */
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); /* Deeper shadow */
+            width: 400px;
+            max-width: 90%; /* Responsive width */
+            border: 1px solid #4a4a7a; /* Subtle border */
+        }
+        h2 {
+            color: #8aff8a; /* Green accent */
+            margin-bottom: 25px;
+            font-size: 2.2em;
+            font-weight: bold;
+        }
+        p {
+            color: #b0b0d0; /* Lighter text for paragraphs */
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+        a {
+            color: #00e6e6; /* Cyan accent */
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease, text-decoration 0.3s ease;
+        }
+        a:hover {
+            color: #00aacc;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="logout-container">
+        <h2>You have been logged out. 👋</h2>
+        <p><a href="{% url 'login' %}">Log in again</a></p>
+        <p><a href="{% url 'playground:homepage' %}">Return to Homepage</a></p>
+    </div>
+</body>
+</html>

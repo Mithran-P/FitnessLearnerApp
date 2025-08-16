@@ -1,0 +1,24 @@
+    # Python specific ignores
+    __pycache__/
+    *.pyc
+    *.sqlite3 # Your local Django database
+    .env
+    venv/ # Your Python virtual environment
+    *.log
+
+    # Node.js / Frontend specific ignores
+    node_modules/ # React dependencies
+    build/ # React production build output
+    .env.local
+    npm-debug.log*
+    yarn-debug.log*
+
+    # OS specific ignores
+    .DS_Store # macOS specific
+    Thumbs.db # Windows specific
+    ehthumbs.db
+    Desktop.ini
+
+    # VS Code specific settings (optional, if you don't want to share personal settings)
+    .vscode/
+    

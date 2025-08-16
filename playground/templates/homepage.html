@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif; /* Modern font */
+            background: linear-gradient(to bottom right, #1a1a2e, #2a0a2a); /* Deep gradient background */
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            color: #e0e0e0; /* Light text */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .header-section {
+            background-color: #2a2a4a; /* Darker header background */
+            padding: 40px 20px;
+            border-bottom-left-radius: 20px; /* More rounded */
+            border-bottom-right-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4); /* Stronger shadow */
+            margin-bottom: 40px;
+            width: 100%;
+            max-width: 800px; /* Constrain width */
+            border: 1px solid #4a4a7a;
+        }
+        h1 {
+            color: #8aff8a; /* Bright green */
+            font-size: 3.8em; /* Larger title */
+            font-weight: bold;
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-shadow: 0 3px 8px rgba(0, 255, 0, 0.3); /* Glowing effect */
+        }
+        .welcome-message {
+            font-size: 1.6em;
+            color: #b0b0d0; /* Soft white */
+            margin-bottom: 30px;
+        }
+        p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #cccccc;
+        }
+        a {
+            display: inline-block;
+            padding: 15px 35px;
+            background-color: #00e6e6; /* Cyan button */
+            color: #1a1a2e; /* Dark text for button */
+            text-decoration: none;
+            border-radius: 10px; /* More rounded button */
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-top: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 230, 230, 0.4); /* Button glow */
+        }
+        a:hover {
+            background-color: #00aacc;
+            transform: translateY(-3px); /* Lift effect */
+            box-shadow: 0 8px 20px rgba(0, 230, 230, 0.6);
+        }
+        h2 {
+            color: #00e6e6; /* Cyan for section titles */
+            font-size: 2.8em;
+            font-weight: bold;
+            margin-top: 60px;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 5px rgba(0, 230, 230, 0.2);
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+        }
+        li {
+            background-color: #2a2a4a; /* Darker list item background */
+            border: 1px solid #4a4a7a;
+            border-radius: 10px; /* Rounded corners */
+            margin-bottom: 25px;
+            padding: 25px;
+            text-align: left;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Item shadow */
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        li:hover {
+            transform: translateY(-5px); /* Lift effect on hover */
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        }
+        li h3 {
+            color: #8aff8a; /* Bright green for post titles */
+            font-size: 2em;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        li p {
+            font-size: 1.1em;
+            color: #cccccc;
+            margin-bottom: 10px;
+        }
+        li small {
+            font-size: 0.9em;
+            color: #b0b0d0;
+            display: block;
+            text-align: right;
+            margin-top: 15px;
+        }
+        .no-posts-message {
+            font-size: 1.3em;
+            color: #b0b0d0;
+            font-style: italic;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header-section">
+        <h1>{{ page_title }} 🏋️‍♀️</h1>
+        <p class="welcome-message">{{ welcome_message }}</p>
+    </div>
+
+    <h2>Latest Posts:</h2>
+    {% if posts %}
+        <ul>
+            {% for post in posts %}
+                <li>
+                    <h3>{{ post.title }}</h3>
+                    <p>{{ post.content|truncatechars:150 }}</p>
+                    <small>Posted on {{ post.created_at|date:"F d, Y" }}</small>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="no-posts-message">No Posts available yet. Be the first to share!!!</p>
+    {% endif %}
+
+    <p><a href="{% url 'playground:community_forum' %}">Go to Community forum ➡️</a></p>
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }}</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif; /* Using a clean, modern font */
+            background-color: #1a1a2e; /* Deep purple-blue background */
+            margin: 0;
+            padding: 20px;
+            color: #e0e0e0; /* Light text for contrast */
+            line-height: 1.6;
+        }
+
+        /* Basic elements */
+        h1 {
+            color: #8aff8a; /* Bright green for main titles */
+            font-size: 2.8em;
+            margin-top: 30px;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 0 2px 5px rgba(0, 255, 0, 0.2); /* Subtle glow */
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #2a2a4a; /* Darker container background */
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); /* Stronger shadow */
+            border: 1px solid #4a4a7a; /* Subtle border */
+        }
+
+        /* Section headers */
+        .section-header {
+            background-color: #3a3a5a; /* Slightly lighter header background */
+            padding: 18px 25px;
+            border-radius: 10px; /* More rounded */
+            font-weight: bold;
+            color: #eee;
+            margin: -30px -30px 30px -30px; /* Adjust margin to align with container */
+            font-size: 1.2em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: inset 0 -3px 5px rgba(0, 0, 0, 0.2); /* Inner shadow */
+        }
+
+        /* Post list header */
+        .post-list-header {
+            display: flex;
+            padding: 12px 20px;
+            font-weight: bold;
+            border-bottom: 2px solid #4a4a7a; /* Thicker, more prominent separator */
+            color: #b0b0d0; /* Soft white */
+            font-size: 1em;
+            background-color: #3a3a5a; /* Same as section header for consistency */
+            border-radius: 8px 8px 0 0; /* Rounded top corners */
+            margin-top: 20px;
+        }
+        .post-list-header div {
+            flex: 1;
+            padding: 0 5px;
+        }
+        .post-list-header .post-title-col {
+            flex: 3;
+        }
+        .post-list-header .post-date-col {
+            flex: 1;
+        }
+
+        /* Post item */
+        .post-item {
+            display: flex;
+            padding: 15px 20px;
+            border-bottom: 1px solid #3a3a5a; /* Consistent separator */
+            align-items: center;
+            transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth transitions */
+            border-left: 5px solid transparent; /* Highlight on hover */
+        }
+        .post-item:last-child {
+            border-bottom: none;
+        }
+        .post-item:hover {
+            background-color: #3a3a5a; /* Darker on hover */
+            transform: translateX(5px); /* Slide effect */
+            border-left-color: #8aff8a; /* Green highlight */
+            cursor: pointer;
+        }
+        .post-item div {
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .post-item .post-title-col {
+            flex: 3;
+            font-weight: bold;
+            color: #8aff8a; /* Bright green for titles */
+        }
+        .post-item .post-title-col a {
+            color: #8aff8a;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .post-item .post-title-col a:hover {
+            color: #00e6e6; /* Cyan on hover */
+        }
+        .post-item .post-content-col {
+            flex: 4;
+            font-size: 0.9em;
+            color: #cccccc;
+            white-space: normal;
+        }
+        .post-item .post-author-col, .post-item .post-date-col {
+            font-size: 0.8em;
+            color: #b0b0d0;
+        }
+        .post-item .post-checkbox {
+            margin-right: 15px;
+        }
+
+        /* Message for no posts */
+        .message {
+            text-align: center;
+            padding: 30px;
+            color: #b0b0d0;
+            font-style: italic;
+            font-size: 1.2em;
+            background-color: #3a3a5a;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        /* Buttons and links */
+        .action-button, .back-link {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #00e6e6; /* Cyan button */
+            color: #1a1a2e;
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-top: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 230, 230, 0.3); /* Button glow */
+        }
+        .action-button:hover, .back-link:hover {
+            background-color: #00aacc;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 230, 230, 0.5);
+        }
+
+        .add-post-btn {
+            background-color: #28a745; /* Admin button specific green */
+            margin-top: 0; /* Adjust positioning for admin button */
+            align-self: flex-start; /* Align it to the top within flex container */
+        }
+        .add-post-btn:hover {
+            background-color: #218838;
+        }
+
+        /* Add Post Form Section */
+        .add-post-form-section {
+            background-color: #2a2a4a;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 900px;
+            margin: 30px auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #4a4a7a;
+        }
+        .add-post-form-section h2 {
+            color: #8aff8a;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 2em;
+        }
+        .add-post-form-section form p {
+            margin-bottom: 15px;
+        }
+        .add-post-form-section label {
+            display: block;
+            margin-bottom: 8px;
+            color: #b0b0d0;
+            font-weight: bold;
+            font-size: 0.95em;
+        }
+        .add-post-form-section input[type="text"],
+        .add-post-form-section textarea {
+            width: calc(100% - 22px);
+            padding: 12px;
+            border: 1px solid #4a4a7a;
+            background-color: #3a3a5a;
+            color: #e0e0e0;
+            border-radius: 6px;
+            font-size: 1.05em;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        input[type="text"]:focus,
+        input[type="password"]:focus,
+        input[type="email"]:focus {
+            border-color: #8aff8a; /* Green focus border */
+            box-shadow: 0 0 0 3px rgba(138, 255, 138, 0.3); /* Subtle glow */
+            outline: none;
+        }
+        .add-post-form-section textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .add-post-form-section input[type="submit"] {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #28a745; /* Green submit button */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .add-post-form-section input[type="submit"]:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(40, 167, 69, 0.4);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .post-list-header, .post-item {
+                flex-wrap: wrap;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .post-list-header div, .post-item div {
+                flex: none;
+                width: 100%;
+                white-space: normal;
+                margin-bottom: 8px;
+            }
+            .post-item .post-checkbox {
+                margin-bottom: 10px;
+            }
+            .post-item .post-title-col {
+                font-size: 1.2em;
+            }
+            .post-item .post-author-col, .post-item .post-date-col {
+                margin-left: 25px;
+            }
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .add-post-btn {
+                margin-top: 15px;
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div style="text-align: right; padding: 10px; background-color: #3a3a5a; color: #ccc; border-bottom: 1px solid #4a4a7a;">
+        {% if user.is_authenticated %}
+            Welcome, <span style="color: #8aff8a; font-weight: bold;">{{ user.username }}</span>! | 
+            {# IMPORTANT: Updated to use a form for POST request and namespaced URL #}
+            <form action="{% url 'playground:logout' %}" method="post" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit" style="background: none; border: none; color: #00e6e6; text-decoration: none; cursor: pointer; font-size: 1em; padding: 0; margin: 0; transition: color 0.3s;">Logout</button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}" style="color: #00e6e6; text-decoration: none; transition: color 0.3s;">Log In</a> | <a href="{% url 'playground:register' %}" style="color: #00e6e6;text-decoration:none; transition: color 0.3s;">Sign Up</a>
+        {% endif %}
+    </div>
+
+    <h1>{{ page_title }} 🗣️</h1>
+
+    <div class="container">
+        <div class="section-header">
+            PLAYGROUND / Posts
+            {% if user.is_staff %}
+                <a href="{% url 'admin:playground_post_add' %}" class="action-button add-post-btn">+ Add Post (Admin)</a>
+            {% endif %}
+        </div>
+
+        {% if posts %}
+            <div class="post-list-header">
+                <div class="post-checkbox"></div>
+                <div class="post-title-col">Title</div>
+                <div class="post-content-col">Content Preview</div>
+                <div class="post-author-col">Author</div>
+                <div class="post-date-col">Date</div>
+            </div>
+            {% for post in posts %}
+                <a href="{% url 'playground:post_detail' post.pk %}" class="post-item">
+                    <div class="post-checkbox"><input type="checkbox" disabled></div>
+                    <div class="post-title-col">{{ post.title }}</div>
+                    <div class="post-content-col">{{ post.content|truncatechars:100 }}</div>
+                    <div class="post-author-col">{% if post.author %}{{ post.author.username }}{% else %}Anonymous{% endif %}</div>
+                    <div class="post-date-col">{{ post.created_at|date:"M d, Y P" }}</div>
+                </a>
+            {% endfor %}
+        {% else %}
+            <p class="message">No community posts yet. Be the first to share! 🌟</p>
+        {% endif %}
+    </div>
+
+    <div class="add-post-form-section">
+        <h2>Create a New Post</h2>
+        {% if user.is_authenticated %}
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <input type="submit" value="Create Post">
+            </form>
+        {% else %}
+            <p style="text-align: center; color: #b0b0d0;">Please <a href="{% url 'login' %}" style="color:#00e6e6; text-decoration:none;">log in</a> to create a post.</p>
+        {% endif %}
+    </div>
+
+    <p style="text-align: center;"><a href="{% url 'playground:homepage' %}" class="action-button back-link">Back to Homepage</a></p>
+</body>
+</html>
