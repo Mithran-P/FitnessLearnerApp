@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create New Post</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a2e; 
+            margin: 0;
+            padding: 20px;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            background-color: #2a2a4a; 
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #4a4a7a;
+        }
+
+        h1 {
+            color: #8aff8a;
+            font-size: 2.8em;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 5px rgba(0, 255, 0, 0.2);
+            border-bottom: 2px solid #4a4a7a;
+            padding-bottom: 10px;
+        }
+
+        form {
+            margin-top: 30px;
+        }
+        form label {
+            display: block;
+            margin-bottom: 8px;
+            color: #b0b0d0;
+            font-weight: bold;
+        }
+        form input[type="text"],
+        form textarea {
+            width: calc(100% - 24px); 
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #4a4a7a;
+            background-color: #3a3a5a;
+            color: #e0e0e0;
+            border-radius: 8px;
+            font-size: 1.05em;
+            box-sizing: border-box; 
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        form input[type="text"]:focus,
+        form textarea:focus {
+            border-color: #8aff8a;
+            box-shadow: 0 0 0 3px rgba(138, 255, 138, 0.3);
+            outline: none;
+        }
+        form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-group { 
+            display: flex;
+            align-items: flex-end; 
+            gap: 10px; 
+            margin-bottom: 15px;
+        }
+        .form-group textarea {
+            flex-grow: 1; 
+            margin-bottom: 0; 
+        }
+        .form-group .emoji-button { 
+            background-color: #8aff8a; 
+            color: #1a1a2e;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.5em; 
+            line-height: 1; 
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        .form-group .emoji-button:hover {
+            background-color: #00cc00;
+            transform: translateY(-2px);
+        }
+        .emoji-picker-popup {
+            display: none; 
+            position: absolute;
+            background-color: #3a3a5a;
+            border: 1px solid #4a4a7a;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            padding: 10px;
+            z-index: 1000;
+            max-height: 200px; 
+            overflow-y: auto;
+            width: 280px; 
+            flex-wrap: wrap;
+            gap: 5px;
+            justify-content: center;
+        }
+        .emoji-picker-popup.show {
+            display: flex; 
+        }
+        .emoji-picker-popup span {
+            cursor: pointer;
+            font-size: 24px;
+            padding: 5px;
+            border-radius: 5px;
+            transition: background-color 0.2s ease;
+        }
+        .emoji-picker-popup span:hover {
+            background-color: #4a4a7a;
+        }
+
+        form input[type="submit"] {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #00e6e6; 
+            color: #1a1a2e;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        form input[type="submit"]:hover {
+            background-color: #00aacc;
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #00e6e6;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: text-decoration 0.3s ease, color 0.3s ease;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+            color: #00aacc;
+        }
+        .errorlist {
+            color: #ff6347;
+            list-style-type: none;
+            padding: 0;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+            text-align: left;
+        }
+        .errorlist li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Create New Post</h1>
+        <form method="post">
+            {% csrf_token %}
+            {% if form.errors %}
+                <ul class="errorlist">
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    {% endfor %}
+                    {% for error in form.non_field_errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            <label for="{{ form.title.id_for_label }}">Title:</label>
+            {{ form.title }}
+
+            <label for="{{ form.content.id_for_label }}">Content:</label>
+            <div class="form-group">
+                {{ form.content }}
+                <button type="button" id="emoji-button" class="emoji-button">😀</button>
+            </div>
+            
+            <!-- Custom Emoji Picker Pop-up -->
+            <div id="emoji-picker-popup" class="emoji-picker-popup"></div>
+
+            <input type="submit" value="Create Post">
+        </form>
+    </div>
+
+    <p><a href="{% url 'playground:community_forum' %}" class="back-link">← Back to Forum</a></p>
+
+    <script>
+        window.onload = function() {
+            console.log("Window loaded. Initializing custom emoji picker for new post.");
+
+            const emojiButton = document.getElementById('emoji-button');
+            const postContentInput = document.getElementById('id_content') || document.querySelector('textarea[name="content"]');
+            const emojiPickerPopup = document.getElementById('emoji-picker-popup');
+
+            if (emojiButton && postContentInput && emojiPickerPopup) {
+                console.log("Emoji button, post content input, and picker popup found.");
+                const emojis = [
+                    '😀', '😃', '😄', '😁', '😆', '😅', '🤣', '😂', '🙂', '🙃',
+                    '😉', '😊', '😇', '🥰', '😍', '🤩', '😘', '😗', '😚', '😙',
+                    '😋', '😛', '😜', '🤪', '😝', '🤑', '🤗', '🤭', '🤫', '🤔',
+                    '🤐', '🤨', '😐', '😑', '😶', '😏', '😒', '🙄', '😬', '🤥',
+                    '😌', '😔', '😪', '🤤', '😴', '😷', '🤒', '🤕', '🤢', '🤮',
+                    '🤧', '🥵', '🥶', '😵', '🤯', '🤠', '🥳', '😎', '🤓', '🧐',
+                    '😕', '😟', '🙁', '😮', '😯', '😲', '😳', '🥺', '😦', '😧',
+                    '😨', '😩', '🤯', '😬', '😮‍💨', '😤', '😡', '😠', '🤬', '�',
+                    '👿', '💀', '☠️', '💩', '🤡', '👹', '👺', '👻', '👽', '👾',
+                    '🤖', '👋', '🤚', '🖐️', '✋', '🖖', '👌', '🤏', '✌️', '🤞',
+                    '🤙', '🤘', '🤟', '👍', '👎', '✊', '👊', '🤛', '🤜', '👏',
+                    '🙌', '👐', '🤲', '🙏', '✍️', '💅', '🤳', '💪', '🦵', '🦶',
+                    '👂', '👃', '🧠', '🫀', '🫁', '🦴', '👀', '👁️', '👅', '👄',
+                    '💋', '🩸', '💖', '❤️', '🧡', '💛', '💚', '💙', '💜', '🤎',
+                    '🖤', '🤍', '💔', '❣️', '💕', '💞', '💓', '💗', '💘', '💝',
+                    '🧡', '💛', '💚', '💙', '💜', '🤍', '🤎', '🖤', '🔥', '✨',
+                    '🌟', '💫', '💥', '💯', '💢', '💦', '💨', '🎶', '🎵', '🔜',
+                    '✅', '☑️', '✔️', '👍', '👎', '👌', '🙏', '🙌', '👏', '🤝',
+                    '💯', '💡', '⏰', '🚀', '🌈', '☀️', '🎉', '🎊', '🎁', '🎈',
+                    '🎂', '🎄', '🎃', '🎆', '🎇', '✨', '⚡', '💧', '🌊', '🍎',
+                    '🍐', '🍊', '🍋', '🍌', '🍉', '🍇', '🍓', '🍈', '🍒', '🍑',
+                    '🥭', '🍍', '🥥', '🥝', '🍅', '🍆', '🥑', '🥦', '🥬', '🥒',
+                    '🌶️', '🌽', '🥕', '🥔', '🍠', '🥐', '🍞', '🥖', '🥨', '🥯',
+                    '🥞', '🧇', '🧀', '🍖', '🍗', '🥩', '🥓', '🍔', '🍟', '🍕',
+                    '🌭', '🥪', '🌮', '🌯', '🥙', '🍳', '🥚', '🥞', '🧇', '🧀',
+                    '🍜', '🍝', '🍛', '🍣', '🍱', '🍤', '🍚', '🍙', '🍘', '🍥',
+                    '🥮', '🍢', '🍡', '🍧', '🍨', '🍦', '🥧', '🍰', '🧁', '🍩'
+                ];
+
+                emojis.forEach(emoji => {
+                    const span = document.createElement('span');
+                    span.textContent = emoji;
+                    span.addEventListener('click', () => {
+                        const start = postContentInput.selectionStart;
+                        const end = postContentInput.selectionEnd;
+                        const text = postContentInput.value;
+                        postContentInput.value = text.substring(0, start) + emoji + text.substring(end);
+                        postContentInput.setSelectionRange(start + emoji.length, start + emoji.length);
+                        postContentInput.focus(); 
+                        emojiPickerPopup.classList.remove('show'); 
+                    });
+                    emojiPickerPopup.appendChild(span);
+                });
+
+                emojiButton.addEventListener('click', () => {
+                    console.log("Emoji button clicked. Toggling picker.");
+                    emojiPickerPopup.classList.toggle('show');
+
+                   
+                    const buttonRect = emojiButton.getBoundingClientRect();
+                    emojiPickerPopup.style.top = `${buttonRect.bottom + 5}px`; 
+                    emojiPickerPopup.style.left = `${buttonRect.left}px`;
+                });
+
+                document.addEventListener('click', (event) => {
+                    if (!emojiPickerPopup.contains(event.target) && !emojiButton.contains(event.target)) {
+                        emojiPickerPopup.classList.remove('show');
+                    }
+                });
+
+            } else {
+                console.warn("Could not find emoji button, post content input, or emoji picker popup. Emoji picker not initialized.");
+                if (!emojiButton) console.warn("Emoji button element not found.");
+                if (!postContentInput) console.warn("Post content input element not found. Check its ID or name attribute.");
+                if (!emojiPickerPopup) console.warn("Emoji picker popup element not found.");
+            }
+        }; 
+    </script>
+</body>
+</html>

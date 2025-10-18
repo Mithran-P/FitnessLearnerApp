@@ -126,6 +126,6 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
-LOGIN_REDIRECT_URL = '/playground/community/' # Redirect to community page after login
-LOGIN_URL = '/accounts/login/' # This is the URL that Django's LoginRequiredMixin and other auth features use
-LOGOUT_REDIRECT_URL = '/playground/' # Redirect to homepage after logout
+LOGIN_REDIRECT_URL = '/playground/community/'
+LOGIN_URL = '/accounts/login/' 
+LOGOUT_REDIRECT_URL = '/playground/' 

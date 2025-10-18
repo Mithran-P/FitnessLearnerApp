@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ post.title }}</title>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a1a2e; /* Dark background */
+            margin: 0;
+            padding: 20px;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 30px auto;
+            background-color: #2a2a4a; /* Dark container background */
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #4a4a7a;
+        }
+
+        /* Post Content Section */
+        .post-content-section {
+            background-color: #3a3a5a;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+        .post-title {
+            color: #8aff8a;
+            font-size: 2.8em;
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 5px rgba(0, 255, 0, 0.2);
+        }
+        .post-meta {
+            color: #b0b0d0;
+            font-size: 0.9em;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #4a4a7a;
+            padding-bottom: 10px;
+        }
+        .post-body {
+            font-size: 1.2em;
+            color: #cccccc;
+            white-space: pre-wrap;
+        }
+
+        /* Edit and Delete Buttons */
+        .post-actions {
+            margin-top: 20px;
+            display: flex; /* Added flexbox for button alignment */
+            gap: 10px;    /* Added gap between buttons */
+        }
+        .post-actions a, .post-actions button {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            border: none;
+        }
+        .edit-btn {
+            background-color: #00e6e6; /* Cyan */
+            color: #1a1a2e;
+        }
+        .edit-btn:hover {
+            background-color: #00aacc;
+            transform: translateY(-2px);
+        }
+        .delete-btn {
+            background-color: #e63946; /* Red */
+            color: white;
+        }
+        .delete-btn:hover {
+            background-color: #d12e3b;
+            transform: translateY(-2px);
+        }
+
+        /* Comment Section */
+        h2 {
+            color: #00e6e6;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            font-size: 2em;
+            border-bottom: 2px solid #4a4a7a;
+            padding-bottom: 10px;
+        }
+        .comment {
+            background-color: #3a3a5a;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+        .comment-author {
+            font-weight: bold;
+            color: #b0b0d0;
+            font-size: 0.9em;
+        }
+        .comment-content {
+            margin-top: 10px;
+            font-size: 1em;
+            color: #cccccc;
+            white-space: pre-wrap;
+        }
+        .no-comments {
+            color: #b0b0d0;
+            font-style: italic;
+            text-align: center;
+        }
+
+        /* Comment Form */
+        .comment-form-section {
+            margin-top: 40px;
+        }
+        .comment-form-section label {
+            display: block;
+            margin-bottom: 8px;
+            color: #b0b0d0;
+            font-weight: bold;
+        }
+        .comment-form-group { /* New flex container for textarea and emoji button */
+            display: flex;
+            align-items: flex-end; /* Align items to the bottom */
+            gap: 10px; /* Space between textarea and button */
+            margin-bottom: 15px;
+        }
+        .comment-form-section textarea {
+            flex-grow: 1; /* Allow textarea to take available space */
+            width: calc(100% - 22px); /* Original width calculation might be overridden by flex-grow */
+            padding: 12px;
+            border: 1px solid #4a4a7a;
+            background-color: #3a3a5a;
+            color: #e0e0e0;
+            border-radius: 8px;
+            font-size: 1.05em;
+            box-sizing: border-box;
+            resize: vertical;
+            min-height: 100px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .comment-form-section textarea:focus {
+            border-color: #8aff8a;
+            box-shadow: 0 0 0 3px rgba(138, 255, 138, 0.3);
+            outline: none;
+        }
+        .comment-form-section .emoji-button { /* Style for the new emoji button */
+            background-color: #8aff8a; /* Green emoji button */
+            color: #1a1a2e;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.5em; /* Larger emoji icon */
+            line-height: 1; /* Adjust line-height to center emoji */
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        .comment-form-section .emoji-button:hover {
+            background-color: #00cc00;
+            transform: translateY(-2px);
+        }
+
+        /* Style for the custom emoji picker pop-up */
+        .emoji-picker-popup {
+            display: none; /* Hidden by default */
+            position: absolute;
+            background-color: #3a3a5a;
+            border: 1px solid #4a4a7a;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            padding: 10px;
+            z-index: 1000;
+            max-height: 200px; /* Limit height and make scrollable */
+            overflow-y: auto;
+            width: 280px; /* Adjust width as needed */
+            flex-wrap: wrap;
+            gap: 5px; /* Space between emojis */
+            justify-content: center;
+        }
+        .emoji-picker-popup.show {
+            display: flex; /* Show when 'show' class is added */
+        }
+        .emoji-picker-popup span {
+            cursor: pointer;
+            font-size: 24px;
+            padding: 5px;
+            border-radius: 5px;
+            transition: background-color 0.2s ease;
+        }
+        .emoji-picker-popup span:hover {
+            background-color: #4a4a7a;
+        }
+
+
+        .comment-form-section input[type="submit"] {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        .comment-form-section input[type="submit"]:hover {
+            background-color: #218838;
+            transform: translateY(-2px);
+        }
+
+        /* Back button */
+        .back-link {
+            display: inline-block;
+            margin-top: 30px;
+            color: #00e6e6;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: text-decoration 0.3s ease, color 0.3s ease;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+            color: #00aacc;
+        }
+
+        /* Error list styling */
+        .errorlist {
+            color: #ff6347;
+            list-style-type: none;
+            padding: 0;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+            text-align: left;
+        }
+        .errorlist li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="post-content-section">
+            <h1 class="post-title">{{ post.title }}</h1>
+            <div class="post-meta">
+                <span>By: {% if post.author %}{{ post.author.username }}{% else %}Anonymous{% endif %}</span>
+                <span>Posted on: {{ post.created_at|date:"F d, Y P" }}</span>
+            </div>
+            <p class="post-body">{{ post.content }}</p>
+
+            {% if user.is_authenticated and user == post.author %}
+                <div class="post-actions">
+                    <a href="{% url 'playground:post_edit' post.pk %}" class="edit-btn">Edit Post</a>
+                    <form action="{% url 'playground:post_delete' post.pk %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="delete-btn" onclick="return confirm('Are you sure you want to delete this post?');">Delete Post</button>
+                    </form>
+                </div>
+            {% endif %}
+        </div>
+
+        <h2>Comments 💬</h2>
+        {% if comments %}
+            {% for comment in comments %}
+                <div class="comment">
+                    <div class="comment-author">
+                        By: {{ comment.author.username }} -
+                        <small>{{ comment.created_at|date:"M d, Y P" }}</small>
+                    </div>
+                    <p class="comment-content">{{ comment.content }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="no-comments">No comments yet. Be the first to comment!</p>
+        {% endif %}
+
+        {% if user.is_authenticated %}
+            <div class="comment-form-section">
+                <h3>Leave a Comment</h3>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="comment-form-group">
+                        <!-- Django's form rendering often gives the textarea an ID like 'id_content' -->
+                        <!-- We are now specifically targeting the 'content' field from the form -->
+                        {{ comment_form.content }}
+                        <button type="button" id="emoji-button" class="emoji-button">😀</button>
+                    </div>
+                    
+                    <!-- Custom Emoji Picker Pop-up -->
+                    <div id="emoji-picker-popup" class="emoji-picker-popup"></div>
+
+                    <input type="submit" value="Submit Comment">
+                </form>
+            </div>
+        {% else %}
+            <p style="text-align: center; color: #b0b0d0; margin-top: 20px;">
+                Please <a href="{% url 'login' %}" style="color:#00e6e6; text-decoration:none;">log in</a> to leave a comment.
+            </p>
+        {% endif %}
+    </div>
+
+    <p><a href="{% url 'playground:community_forum' %}" class="back-link">← Back to Forum</a></p>
+
+    <!-- Your Custom Emoji Picker Script -->
+    <script>
+        window.onload = function() {
+            console.log("Window loaded. Initializing custom emoji picker.");
+
+            const emojiButton = document.getElementById('emoji-button');
+            const commentInput = document.getElementById('id_content') || document.querySelector('textarea[name="content"]');
+            const emojiPickerPopup = document.getElementById('emoji-picker-popup');
+
+            if (emojiButton && commentInput && emojiPickerPopup) {
+                console.log("Emoji button, comment input, and picker popup found.");
+
+                // Array of common emojis
+                const emojis = [
+                    '😀', '😃', '😄', '😁', '😆', '😅', '🤣', '😂', '🙂', '🙃',
+                    '😉', '😊', '😇', '🥰', '😍', '🤩', '😘', '😗', '😚', '😙',
+                    '😋', '😛', '😜', '🤪', '😝', '🤑', '🤗', '🤭', '🤫', '🤔',
+                    '🤐', '🤨', '😐', '😑', '😶', '😏', '😒', '🙄', '😬', '🤥',
+                    '😌', '😔', '😪', '🤤', '😴', '😷', '🤒', '🤕', '🤢', '🤮',
+                    '🤧', '🥵', '🥶', '😵', '🤯', '🤠', '🥳', '😎', '🤓', '🧐',
+                    '😕', '😟', '🙁', '😮', '😯', '😲', '😳', '🥺', '😦', '😧',
+                    '😨', '😩', '🤯', '😬', '😮‍💨', '😤', '😡', '😠', '🤬', '😈',
+                    '👿', '💀', '☠️', '💩', '🤡', '👹', '👺', '👻', '👽', '👾',
+                    '🤖', '👋', '🤚', '🖐️', '✋', '🖖', '👌', '🤏', '✌️', '🤞',
+                    '🤙', '🤘', '🤟', '👍', '👎', '✊', '👊', '🤛', '🤜', '👏',
+                    '🙌', '👐', '🤲', '🙏', '✍️', '💅', '🤳', '💪', '🦵', '🦶',
+                    '👂', '�', '🧠', '🫀', '🫁', '🦴', '👀', '👁️', '👅', '👄',
+                    '💋', '🩸', '💖', '❤️', '🧡', '💛', '💚', '💙', '💜', '🤎',
+                    '🖤', '🤍', '💔', '❣️', '💕', '💞', '💓', '💗', '💘', '💝',
+                    '🧡', '💛', '💚', '💙', '💜', '🤍', '🤎', '🖤', '🔥', '✨',
+                    '🌟', '💫', '💥', '💯', '💢', '💦', '💨', '🎶', '🎵', '🔜',
+                    '✅', '☑️', '✔️', '👍', '👎', '👌', '🙏', '🙌', '👏', '🤝',
+                    '💯', '💡', '⏰', '🚀', '🌈', '☀️', '🎉', '🎊', '🎁', '🎈',
+                    '🎂', '🎄', '🎃', '🎆', '🎇', '✨', '⚡', '💧', '🌊', '🍎',
+                    '🍐', '🍊', '🍋', '🍌', '🍉', '🍇', '🍓', '🍈', '🍒', '🍑',
+                    '🥭', '🍍', '🥥', '🥝', '🍅', '🍆', '🥑', '🥦', '🥬', '🥒',
+                    '🌶️', '🌽', '🥕', '🥔', '🍠', '🥐', '🍞', '🥖', '🥨', '🥯',
+                    '🥞', '🧇', '🧀', '🍖', '🍗', '🥩', '🥓', '🍔', '🍟', '🍕',
+                    '🌭', '🥪', '🌮', '🌯', '🥙', '🍳', '🥚', '🥞', '🧇', '🧀',
+                    '🍜', '🍝', '🍛', '🍣', '🍱', '🍤', '🍚', '🍙', '🍘', '🍥',
+                    '🥮', '🍢', '🍡', '🍧', '🍨', '🍦', '🥧', '🍰', '🧁', '🍩'
+                ];
+
+                // Populate the emoji picker popup
+                emojis.forEach(emoji => {
+                    const span = document.createElement('span');
+                    span.textContent = emoji;
+                    span.addEventListener('click', () => {
+                        // Insert the selected emoji at the current cursor position
+                        const start = commentInput.selectionStart;
+                        const end = commentInput.selectionEnd;
+                        const text = commentInput.value;
+                        commentInput.value = text.substring(0, start) + emoji + text.substring(end);
+                        commentInput.setSelectionRange(start + emoji.length, start + emoji.length);
+                        commentInput.focus(); // Keep focus on the textarea
+                        emojiPickerPopup.classList.remove('show'); // Hide picker after selection
+                    });
+                    emojiPickerPopup.appendChild(span);
+                });
+
+                emojiButton.addEventListener('click', () => {
+                    console.log("Emoji button clicked. Toggling picker.");
+                    // Toggle visibility of the picker
+                    emojiPickerPopup.classList.toggle('show');
+
+                    // Position the picker below the button
+                    const buttonRect = emojiButton.getBoundingClientRect();
+                    emojiPickerPopup.style.top = `${buttonRect.bottom + 5}px`; // 5px below the button
+                    emojiPickerPopup.style.left = `${buttonRect.left}px`;
+                });
+
+                // Hide the picker if user clicks outside of it
+                document.addEventListener('click', (event) => {
+                    if (!emojiPickerPopup.contains(event.target) && !emojiButton.contains(event.target)) {
+                        emojiPickerPopup.classList.remove('show');
+                    }
+                });
+
+            } else {
+                console.warn("Could not find emoji button, comment input, or emoji picker popup. Emoji picker not initialized.");
+                if (!emojiButton) console.warn("Emoji button element not found.");
+                if (!commentInput) console.warn("Comment input element not found. Check its ID or name attribute.");
+                if (!emojiPickerPopup) console.warn("Emoji picker popup element not found.");
+            }
+        }; // End of window.onload function
+    </script>
+</body>
+</html>
